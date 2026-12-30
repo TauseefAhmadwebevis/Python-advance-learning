@@ -5,4 +5,4 @@ app = FastAPI()
 @app.get("/")
 
 def home():
-  return {"message": "Hello 1st FASTAPI"}
+  return {"message": "Hello 1st FASTAPI with VENV"}
