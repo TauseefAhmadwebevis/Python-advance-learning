@@ -1,4 +1,5 @@
 import asyncio
+import time
 
 async def fetch_data(task_ID: int, sem: asyncio.Semaphore) -> None:
   async with sem:
@@ -11,4 +12,6 @@ async def main():
   tasks = [asyncio.create_task(fetch_data(i, sem)) for i in range(15)]
   await asyncio.gather(*tasks)
   
+start = time.perf_counter()
 asyncio.run(main())
+print(f"Total: {time.perf_counter() - start:.2f}s")
