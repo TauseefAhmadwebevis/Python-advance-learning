@@ -10,13 +10,29 @@ def home():
 
 # ABout Page Route
 @app.get("/about")
-def home():
+def about():
   return {"message": "About Us Page"} 
 
 # Users Page Route
 @app.get("/users")
-def home():
+def users():
   return {
     "users": ["Tauseef","Muneeb","Ahtisham"]
   } 
 
+# ============= now working on dynamic routes ============
+
+@app.get("/products/{product_id}")
+def products(product_id:int): 
+  return {"product ID": product_id}
+
+
+# ======== query parametters in FastAPI ROutes ===========
+
+@app.get("/posts")
+def posts(handle:str = 'post-handle'):
+  return {"Post Handle": handle}
+
+@app.get("/items")
+def posts(name:str = None, price:int = 0):
+  return {"Name": name, "Price": price}
